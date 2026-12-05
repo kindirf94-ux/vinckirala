@@ -10,6 +10,7 @@ TEL_E164 = "+905453399786"
 WA = "905453399786"
 BUGUN = datetime.date.today().isoformat()
 SURUM = BUGUN.replace("-", "")
+FV = "aslan1"  # görsel sürümü: fotoğraflar değişince artır
 
 FOTO = {
     1: "Oto kurtarma aracı ile forklift taşıma",
@@ -47,7 +48,7 @@ BOYUT = json.load(open(os.path.join(KOK, "img", "boyut.json"), encoding="utf-8")
 
 def foto(n, cls="", lazy=True, buyuk=False):
     w, h = BOYUT[f"{n}b" if buyuk else str(n)]
-    src = f"/img/foto/vinc-{n:02d}{'' if buyuk else '-k'}.webp"
+    src = f"/img/foto/vinc-{n:02d}{'' if buyuk else '-k'}.webp?v={FV}"
     ek = ' loading="lazy" decoding="async"' if lazy else ""
     if cls:
         ek += f' class="{cls}"'
@@ -87,7 +88,7 @@ def bas(baslik, aciklama, yol, og_tip="website", ek_head="", robots="index,follo
 <meta property="og:title" content="{baslik}">
 <meta property="og:description" content="{aciklama}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/img/og.jpg">
+<meta property="og:image" content="{SITE}/img/og.jpg?v={FV}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -211,7 +212,7 @@ LB = """<dialog class="vr-lb" id="vr-lb" aria-label="Fotoğraf görüntüleyici"
 
 def galeri_ogeleri(numaralar, buyuk_kucuk=True):
     return "".join(
-        f'<a href="/img/foto/vinc-{n:02d}.webp" data-lb>{foto(n)}<span>{FOTO[n]}</span></a>' for n in numaralar)
+        f'<a href="/img/foto/vinc-{n:02d}.webp?v={FV}" data-lb>{foto(n)}<span>{FOTO[n]}</span></a>' for n in numaralar)
 
 
 def ana_sayfa():
@@ -224,11 +225,11 @@ def ana_sayfa():
         {"@type": "OfferCatalog", "name": "Vinç kiralama hizmetleri", "provider": {"@id": SITE + "/#isletme"},
          "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": h[1], "description": h[2], "areaServed": "Konya"}} for h in HIZMET]},
     ]})
-    ek_head = ('<link rel="preload" as="image" href="/img/hero-m.webp" media="(max-width:760px)" fetchpriority="high">\n'
-               '<link rel="preload" as="image" href="/img/hero.webp" media="(min-width:761px)" fetchpriority="high">\n' + sema)
+    ek_head = (f'<link rel="preload" as="image" href="/img/hero-m.webp?v={FV}" media="(max-width:760px)" fetchpriority="high">\n'
+               f'<link rel="preload" as="image" href="/img/hero.webp?v={FV}" media="(min-width:761px)" fetchpriority="high">\n' + sema)
     h = bas(baslik, aciklama, "/", ek_head=ek_head)
     h += f"""<section class="vr-hero">
- <picture><source media="(max-width:760px)" srcset="/img/hero-m.webp"><img src="/img/hero.webp" alt="Aslan Vinç vinçli kamyon ile yakıt tankı kaldırma" width="1600" height="1000" fetchpriority="high"></picture>
+ <picture><source media="(max-width:760px)" srcset="/img/hero-m.webp?v={FV}"><img src="/img/hero.webp?v={FV}" alt="Aslan Vinç vinçli kamyon ile yakıt tankı kaldırma" width="1600" height="1000" fetchpriority="high"></picture>
  <div class="vr-wrap">
   <span class="vr-kicker">Konya · Aslan Vinç Ağır Nakliyat</span>
   <h1>Aslan Vinç: <em>5 tondan 200 tona</em> vinç ve ağır nakliyat</h1>
