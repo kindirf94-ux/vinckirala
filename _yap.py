@@ -8,8 +8,9 @@ AD = "Aslan Vinç Ağır Nakliyat"
 TEL = "0545 339 97 86"
 TEL_E164 = "+905453399786"
 WA = "905453399786"
+AW = "AW-10934840005"
 BUGUN = datetime.date.today().isoformat()
-SURUM = BUGUN.replace("-", "")
+SURUM = BUGUN.replace("-", "") + "b"
 FV = "aslan1"  # görsel sürümü: fotoğraflar değişince artır
 
 FOTO = {
@@ -97,6 +98,8 @@ def bas(baslik, aciklama, yol, og_tip="website", ek_head="", robots="index,follo
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v={SURUM}">
+<script async src="https://www.googletagmanager.com/gtag/js?id={AW}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{AW}");</script>
 {ek_head}</head>
 <body>
 <a class="vr-skip" href="#icerik">İçeriğe geç</a>
@@ -405,7 +408,7 @@ KVKK = f"""<p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (
 <h2>5. Toplama yöntemi</h2>
 <p>Veriler; telefon görüşmeleri, WhatsApp yazışmaları ve web sitesindeki teklif formu aracılığıyla, kısmen otomatik ve kısmen otomatik olmayan yollarla toplanır.</p>
 <h2>6. Aktarım</h2>
-<p>Kişisel verileriniz yukarıdaki amaçlarla sınırlı olarak; hizmet aldığımız barındırma ve iletişim (WhatsApp/Meta) sağlayıcılarına ve yetkili kamu kurum ve kuruluşlarına aktarılabilir. Bu sağlayıcıların bir kısmının sunucuları yurt dışında bulunduğundan, söz konusu aktarımlar KVKK m.9'a uygun olarak gerçekleştirilir.</p>
+<p>Kişisel verileriniz yukarıdaki amaçlarla sınırlı olarak; hizmet aldığımız barındırma, iletişim (WhatsApp/Meta) ve reklam ölçümü (Google) sağlayıcılarına ve yetkili kamu kurum ve kuruluşlarına aktarılabilir. Bu sağlayıcıların bir kısmının sunucuları yurt dışında bulunduğundan, söz konusu aktarımlar KVKK m.9'a uygun olarak gerçekleştirilir.</p>
 <h2>7. Haklarınız (KVKK m.11)</h2>
 <ul><li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse bilgi talep etme,</li><li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,</li><li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,</li><li>Eksik veya yanlış işlenmişse düzeltilmesini isteme,</li><li>KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme,</li><li>Düzeltme ve silme işlemlerinin aktarılan üçüncü kişilere bildirilmesini isteme,</li><li>Münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonucun ortaya çıkmasına itiraz etme,</li><li>Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme.</li></ul>
 <h2>8. Başvuru</h2>
@@ -419,7 +422,7 @@ GIZLILIK = f"""<p>Bu politika, vinckirala.net.tr web sitesini ziyaret ettiğiniz
 <h2>Bilgileri ne için kullanıyoruz</h2>
 <ul><li>Teklif hazırlamak, iş planlamak ve sizinle iletişim kurmak,</li><li>Hizmetin ifası ve faturalandırma,</li><li>Yasal yükümlülüklerimizi yerine getirmek.</li></ul>
 <h2>Bilgileri kimlerle paylaşıyoruz</h2>
-<p>Kişisel verilerinizi satmıyoruz. Veriler yalnızca hizmetin sunulması için gerekli ölçüde barındırma (hosting) sağlayıcısı, WhatsApp (Meta) ve yasal olarak yetkili kamu kurumlarıyla paylaşılabilir.</p>
+<p>Kişisel verilerinizi satmıyoruz. Veriler yalnızca hizmetin sunulması için gerekli ölçüde barındırma (hosting) sağlayıcısı, WhatsApp (Meta), reklam ölçümü için Google ve yasal olarak yetkili kamu kurumlarıyla paylaşılabilir.</p>
 <h2>Saklama süresi</h2>
 <p>Veriler, işlendikleri amaç için gerekli süre ve ilgili mevzuatta öngörülen süreler boyunca saklanır, ardından silinir veya anonim hâle getirilir.</p>
 <h2>Haklarınız</h2>
@@ -430,7 +433,7 @@ CEREZ = f"""<p>Bu politika, vinckirala.net.tr sitesinde kullanılan çerezleri a
 <h2>Çerez nedir</h2>
 <p>Çerezler, bir web sitesini ziyaret ettiğinizde tarayıcınıza kaydedilen küçük metin dosyalarıdır.</p>
 <h2>Kullandığımız çerezler</h2>
-<p>Sitemiz şu anda reklam, analiz veya pazarlama çerezi kullanmamaktadır. Sitenin çalışması için çerez gerekmez. İleride ölçüm araçları eklenirse bu politika güncellenir ve bu tür çerezler yalnızca açık rızanızla kullanılır.</p>
+<p>Sitemizde Google Ads dönüşüm ölçümü (Google etiketi) kullanılır. Bu etiket, reklamlarımızı tıklayarak gelen ziyaretçilerin telefon, WhatsApp veya teklif formu ile bize ulaşıp ulaşmadığını ölçmek için Google'a ait çerezler (ör. _gcl_au) yerleştirebilir. Bu bilgiler kimliğinizi doğrudan belirlemek için kullanılmaz. Ayrıntılar: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google reklam teknolojileri</a>.</p>
 <h2>Tercihlerinizi yönetme</h2>
 <p>Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman görüntüleyebilir ve silebilirsiniz.</p>
 <h2>İletişim</h2>{ILETISIM}"""

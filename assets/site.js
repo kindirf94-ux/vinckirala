@@ -15,6 +15,20 @@
     });
   }
 
+  // Google Ads dönüşümleri
+  var AW = "AW-10934840005";
+  var DON = { tel: "MrAdCK3agsYdEMXVkd4o", wa: "1YrDCKjbgsYdEMXVkd4o", form: "mir-CKvbgsYdEMXVkd4o" };
+  var donusum = function (tur) {
+    if (typeof window.gtag === "function") window.gtag("event", "conversion", { send_to: AW + "/" + DON[tur], value: 1.0, currency: "TRY" });
+  };
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var h = a.getAttribute("href");
+    if (h.indexOf("tel:") === 0) donusum("tel");
+    else if (h.indexOf("wa.me/") !== -1 || h.indexOf("api.whatsapp.com") !== -1) donusum("wa");
+  }, true);
+
   // yıl
   document.querySelectorAll("[data-yil]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
@@ -41,6 +55,7 @@
       ekle("İlçe", v("ilce"));
       ekle("Tarih", v("tarih"));
       ekle("İş tanımı", v("is"));
+      donusum("form");
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(satir.join("\n")), "_blank", "noopener");
     });
   }
